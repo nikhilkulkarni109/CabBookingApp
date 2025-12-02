@@ -1,0 +1,40 @@
+<template>
+        <lightning-card>
+            <lightning-record-form
+                record-id={recordId}
+                object-api-name={Cab_Reservation__c}
+                fields={fields}
+                onsuccess={handleSuccess}
+                onsubmit={handleSubmit}>
+            </lightning-record-form>
+            
+        </lightning-card>
+    <template if:true={openModalPopup}>
+        <div role="dialog"  aria-modal="true"  class="slds-modal slds-fade-in-open slds-modal_full">
+<div class="slds-modal__container">
+<button class="slds-button slds-button_icon slds-modal__close" onclick={closeModal} ></button>>
+<lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+
+
+</button>
+<div class="slds-modal__header">
+<h1  class="slds-modal__title slds-hyphenate" >Registration Detail</h1>
+</div>
+<div class="slds-modal__content slds-p-around_medium">
+<p>
+    <lightning-record-edit-form
+        record-id={recordId}
+        object-api-name={Cab_Reservation__c}>
+        <lightning-output-field field-name="Name"></lightning-output-field>
+        <lightning-output-field field-name="TRAVEL_DATE_TIME__c"></lightning-output-field>
+        <lightning-output-field field-name="TRAVEL_FROM__c"></lightning-output-field>
+        <lightning-output-field field-name="TRAVEL_TO__c"></lightning-output-field>
+    </lightning-record-edit-form>
+        
+</p>
+<br/>
+</div>
+</div>
+        </div>.
+<div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

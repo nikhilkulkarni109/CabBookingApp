@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Login Page">
+        <div class="slds-m-center_medium">
+        <lightning-input type="text" label="Username" value={username} onchange={handleUsername}></lightning-input>
+        </div>
+        <div class="slds-m-center_medium">
+        <lightning-input type="text" label="Password" value={password} onchange={handlePassword}></lightning-input>
+        </div>
+        <lightning-button class="slds-m-center_medium" label="Submit" variant="brand" onclick={handleLogin}></lightning-button>
+    </lightning-card>
+</template>

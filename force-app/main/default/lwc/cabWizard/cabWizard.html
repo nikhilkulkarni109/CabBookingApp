@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Cab Wizard">
+            <lightning-progress-indicator current-step={currentStep} type="base" variant="base">
+            <lightning-progress-step label="Step 1" value="1"></lightning-progress-step>
+            <lightning-progress-step label="Step 2" value="2"></lightning-progress-step>
+            <lightning-progress-step label="Step 3" value="3"></lightning-progress-step>
+        </lightning-progress-indicator>
+    <template if:true={isStepOne}>
+        <c-session-Map></c-session-Map>
+    </template>
+    <template if:true={isStepTwo}>
+        <h1>welcome to premimum cabs currently save following location</h1>
+        <c-cab-reservationcomp></c-cab-reservationcomp>
+    </template>
+    <template if:true={isStepThree}>
+        <h1>Thank you for booking your cab...Hope you have a great journey!</h1>
+    </template>
+    <template if:true={showBack}>
+        <lightning-button variant="brand" label="Back" onclick={handleBackClick}></lightning-button>
+    </template>
+    <template if:true={showNext}>
+        <lightning-button variant="brand" label="Next" onclick={handleNextClick}></lightning-button>
+    </template>
+    <template if:true={showFinish}>
+        <lightning-button variant="brand" label="Finish" onclick={handleFinishClick}></lightning-button>
+    </template>
+    </lightning-card>
+</template>
